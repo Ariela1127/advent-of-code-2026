@@ -7,15 +7,12 @@ uniqueIds.forEach((id) => {
   countOfInstances[id] = ids.filter((x) => x === id).length;
 });
 
-const sortedCountOfInstances: string[] = Object.keys(countOfInstances).sort(
-  (a, b) => countOfInstances[parseInt(b)] - countOfInstances[parseInt(a)],
-);
+const sortedCountOfInstances: number[] = Object.keys(countOfInstances)
+  .map(Number)
+  .sort((a, b) => countOfInstances[b] - countOfInstances[a]);
 
-const top3: string[] = sortedCountOfInstances.slice(0, 3);
+const top3: number[] = sortedCountOfInstances.slice(0, 3);
 
-const answer: number = top3.reduce(
-  (multiplier, id) => multiplier * parseInt(id),
-  1,
-);
+const answer: number = top3.reduce((multiplier, id) => multiplier * id, 1);
 
 console.log(`The answer is: ${answer}`);
