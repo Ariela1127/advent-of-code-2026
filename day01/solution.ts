@@ -13,18 +13,18 @@ uniqueIds.forEach((id) => {
   countOfIds[id] = ids.filter((x) => x === id).length;
 });
 
+const sortIdsByCount = (ids: number[], ascending: boolean): number[] =>
+  [...ids].sort((a, b) => {
+    const difference = countOfIds[a] - countOfIds[b];
+    return ascending ? difference : -difference;
+  });
+
 const idsByFrequency: number[] = Object.keys(countOfIds).map(Number);
 
-const sortedDescending: number[] = idsByFrequency.sort(
-  (a, b) => countOfIds[b] - countOfIds[a],
-);
+const sortedDescending: number[] = sortIdsByCount(idsByFrequency, false);
+const sortedAscending: number[] = sortIdsByCount(idsByFrequency, true);
 
 const topThree: number[] = getTopThree(sortedDescending);
-
-const sortedAscending: number[] = idsByFrequency.sort(
-  (a, b) => countOfIds[a] - countOfIds[b],
-);
-
 const bottomThree: number[] = getTopThree(sortedAscending);
 
 const topThreeMultiplied: number = multiply(topThree);
