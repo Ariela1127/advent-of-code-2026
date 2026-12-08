@@ -1,5 +1,11 @@
 import { ids } from "./input.ts";
 
+const multiply: (numbers: number[]) => number = (numbers) =>
+  numbers.reduce((product, n) => product * n, 1);
+
+const getTopThree: (numbers: number[]) => number[] = (numbers) =>
+  numbers.slice(0, 3);
+
 const uniqueIds: number[] = [...new Set(ids)];
 
 const countOfIds: { [key: number]: number } = {};
@@ -13,16 +19,13 @@ const sortedDescending: number[] = idsByFrequency.sort(
   (a, b) => countOfIds[b] - countOfIds[a],
 );
 
-const topThree: number[] = sortedDescending.slice(0, 3);
-
-const multiply: (numbers: number[]) => number = (numbers) =>
-  numbers.reduce((product, n) => product * n, 1);
+const topThree: number[] = getTopThree(sortedDescending);
 
 const sortedAscending: number[] = idsByFrequency.sort(
   (a, b) => countOfIds[a] - countOfIds[b],
 );
 
-const bottomThree: number[] = sortedAscending.slice(0, 3);
+const bottomThree: number[] = getTopThree(sortedAscending);
 
 const topThreeMultiplied: number = multiply(topThree);
 const bottomThreeMultiplied: number = multiply(bottomThree);
